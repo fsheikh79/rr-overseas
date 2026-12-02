@@ -293,3 +293,14 @@ export interface ShippingSettings {
 /** One item in a product gallery. */
 export type ProductMedia =
   ({ type: "image" } & ImageAsset) | ({ type: "video"; alt: string } & ProductVideo);
+
+/** Attribution for a third-party photo used on the site. */
+export interface ImageCredit {
+  /** Path of the image in /public, e.g. "/images/products/x-1.jpg". */
+  image: string;
+  title: string;
+  author: string;
+  license: string;
+  /** Source page (licence details live there). */
+  sourceUrl: string;
+}

@@ -11,6 +11,7 @@ import { countries } from "@/data/countries";
 import { currencies, defaultCurrency } from "@/data/currency";
 import { faqs } from "@/data/faqs";
 import { homepage } from "@/data/homepage";
+import { imageCredits } from "@/data/image-credits";
 import { footerQuickLinks, legalLinks, mainNav } from "@/data/navigation";
 import { products } from "@/data/products";
 import { incoterms, shippingSettings, shippingZones } from "@/data/shipping";
@@ -23,6 +24,7 @@ import type {
   Country,
   CurrencyCode,
   FAQ,
+  ImageCredit,
   IncotermCode,
   Product,
   ProductMedia,
@@ -154,3 +156,8 @@ export const getCurrency = (code: CurrencyCode) =>
 export const getMainNav = () => mainNav;
 export const getFooterQuickLinks = () => footerQuickLinks;
 export const getLegalLinks = () => legalLinks;
+
+/** Attribution for every third-party photo, grouped by folder order. */
+export function getImageCredits(): ImageCredit[] {
+  return imageCredits;
+}

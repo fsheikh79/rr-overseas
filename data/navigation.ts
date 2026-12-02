@@ -69,4 +69,5 @@ export const footerQuickLinks: NavLink[] = [
 export const legalLinks: NavLink[] = [
   { label: "Privacy Policy", href: "/privacy" },
   { label: "Terms of Use", href: "/terms" },
+  { label: "Image Credits", href: "/image-credits" },
 ];
