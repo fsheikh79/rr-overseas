@@ -2,11 +2,9 @@ import type { Metadata } from "next";
 import { CartView } from "@/components/cart/CartView";
 import { Container } from "@/components/ui/Container";
 import { PageHeader } from "@/components/ui/PageHeader";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Your Cart",
-  robots: { index: false },
-};
+export const metadata: Metadata = pageMetadata({ title: "Your Cart", noIndex: true });
 
 export default function CartPage() {
   return (

@@ -4,13 +4,14 @@ import { QuoteForm } from "@/components/forms/QuoteForm";
 import { Container } from "@/components/ui/Container";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Skeleton } from "@/components/ui/Skeleton";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Get a Quote",
   description:
     "Request wholesale and export pricing for WRAQAH beauty-care products, with private label and sample options.",
-  alternates: { canonical: "/quote" },
-};
+  path: "/quote",
+});
 
 export default function QuotePage() {
   return (

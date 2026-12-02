@@ -2,11 +2,9 @@ import type { Metadata } from "next";
 import { OrderConfirmation } from "@/components/cart/OrderConfirmation";
 import { Container } from "@/components/ui/Container";
 import { PageHeader } from "@/components/ui/PageHeader";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Order Confirmed",
-  robots: { index: false },
-};
+export const metadata: Metadata = pageMetadata({ title: "Order Confirmed", noIndex: true });
 
 export default function ConfirmationPage() {
   return (

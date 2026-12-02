@@ -2,11 +2,9 @@ import type { Metadata } from "next";
 import { CompareView } from "@/components/compare/CompareView";
 import { Container } from "@/components/ui/Container";
 import { PageHeader } from "@/components/ui/PageHeader";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Compare Products",
-  robots: { index: false },
-};
+export const metadata: Metadata = pageMetadata({ title: "Compare Products", noIndex: true });
 
 export default function ComparePage() {
   return (

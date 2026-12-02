@@ -7,6 +7,7 @@ import { ProductListing } from "@/components/products/ProductListing";
 import { Container } from "@/components/ui/Container";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { getCategories, getCategoryBySlug, getProductsByCategory } from "@/lib/data";
+import { pageMetadata } from "@/lib/seo";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -21,11 +22,11 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const category = getCategoryBySlug((await params).slug);
   if (!category) return {};
-  return {
+  return pageMetadata({
     title: category.name,
     description: category.description,
-    alternates: { canonical: `/products/category/${category.slug}` },
-  };
+    path: `/products/category/${category.slug}`,
+  });
 }
 
 export default async function CategoryPage({ params }: Props) {

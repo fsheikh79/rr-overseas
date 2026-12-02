@@ -6,13 +6,14 @@ import { ProductListing } from "@/components/products/ProductListing";
 import { Container } from "@/components/ui/Container";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { getProducts } from "@/lib/data";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Our Products",
   description:
     "Browse WRAQAH aloe vera gel, bentonite clay, skin care, hair care and herbal beauty products for wholesale and export.",
-  alternates: { canonical: "/products" },
-};
+  path: "/products",
+});
 
 export default function ProductsPage() {
   return (

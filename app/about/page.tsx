@@ -10,12 +10,13 @@ import { PageHeader } from "@/components/ui/PageHeader";
 import { Reveal } from "@/components/ui/Reveal";
 import { siteConfig } from "@/config/site";
 import { getAboutContent, getHomepageContent } from "@/lib/data";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "About Us",
   description: `The story, mission and team behind ${siteConfig.name} and the ${siteConfig.brand} range, made in Bhavnagar, Gujarat since ${siteConfig.foundedYear}.`,
-  alternates: { canonical: "/about" },
-};
+  path: "/about",
+});
 
 const initials = (name: string) =>
   name

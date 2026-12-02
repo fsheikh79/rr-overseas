@@ -18,12 +18,13 @@ import {
   getWorldMap,
 } from "@/lib/data";
 import type { Incoterm } from "@/types";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Export & Wholesale",
   description: `Bulk orders, MOQs, Incoterms, private label and worldwide shipping from ${siteConfig.name}, ${siteConfig.location}.`,
-  alternates: { canonical: "/export-wholesale" },
-};
+  path: "/export-wholesale",
+});
 
 const RESPONSIBILITIES: { key: keyof Incoterm["includes"] | "export"; label: string }[] = [
   { key: "export", label: "Export packing & customs clearance" },

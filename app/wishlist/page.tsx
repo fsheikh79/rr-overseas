@@ -2,11 +2,9 @@ import type { Metadata } from "next";
 import { WishlistView } from "@/components/products/WishlistView";
 import { Container } from "@/components/ui/Container";
 import { PageHeader } from "@/components/ui/PageHeader";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Wishlist",
-  robots: { index: false },
-};
+export const metadata: Metadata = pageMetadata({ title: "Wishlist", noIndex: true });
 
 export default function WishlistPage() {
   return (

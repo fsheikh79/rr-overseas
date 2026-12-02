@@ -17,6 +17,7 @@ import {
   getProducts,
   getRelatedProducts,
 } from "@/lib/data";
+import { pageMetadata } from "@/lib/seo";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -31,16 +32,12 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const product = getProductBySlug((await params).slug);
   if (!product) return {};
-  return {
+  return pageMetadata({
     title: product.name,
     description: product.shortDescription,
-    alternates: { canonical: `/products/${product.slug}` },
-    openGraph: {
-      title: product.name,
-      description: product.shortDescription,
-      images: [{ url: product.images[0].src, width: 1200, height: 1200 }],
-    },
-  };
+    path: `/products/${product.slug}`,
+    image: `/products/${product.slug}/opengraph-image`,
+  });
 }
 
 /** schema.org Product markup for rich search results. */

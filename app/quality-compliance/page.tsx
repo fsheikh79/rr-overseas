@@ -9,12 +9,13 @@ import { PageHeader } from "@/components/ui/PageHeader";
 import { Reveal } from "@/components/ui/Reveal";
 import { siteConfig } from "@/config/site";
 import { getCertifications, getQualityContent } from "@/lib/data";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Quality & Compliance",
   description: `GMP manufacturing, ISO 9001, batch lab testing and export compliance for ${siteConfig.brand} products by ${siteConfig.name}.`,
-  alternates: { canonical: "/quality-compliance" },
-};
+  path: "/quality-compliance",
+});
 
 export default function QualityCompliancePage() {
   const quality = getQualityContent();

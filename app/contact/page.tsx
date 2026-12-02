@@ -6,12 +6,13 @@ import { Container } from "@/components/ui/Container";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { siteConfig } from "@/config/site";
 import { whatsappLink } from "@/lib/utils";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Contact Us",
   description: `Contact RR Overseas in ${siteConfig.location} for wholesale, export and private label enquiries.`,
-  alternates: { canonical: "/contact" },
-};
+  path: "/contact",
+});
 
 const { address } = siteConfig;
 const fullAddress = `${address.street}, ${address.city}, ${address.state} ${address.postalCode}, ${address.country}`;

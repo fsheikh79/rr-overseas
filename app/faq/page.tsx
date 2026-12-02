@@ -6,13 +6,14 @@ import { Container } from "@/components/ui/Container";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { getFaqs } from "@/lib/data";
 import type { FAQ } from "@/types";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "FAQs",
   description:
     "Answers about MOQs, samples, private label, certifications, shipping and payment terms at RR Overseas.",
-  alternates: { canonical: "/faq" },
-};
+  path: "/faq",
+});
 
 const CATEGORIES: FAQ["category"][] = ["Orders", "Products", "Export", "Quality", "General"];
 

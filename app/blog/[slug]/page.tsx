@@ -12,6 +12,7 @@ import { SectionTitle } from "@/components/ui/SectionTitle";
 import { siteConfig } from "@/config/site";
 import { getBlogPostBySlug, getBlogPosts } from "@/lib/data";
 import { formatDate } from "@/lib/utils";
+import { pageMetadata } from "@/lib/seo";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -26,19 +27,19 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const post = getBlogPostBySlug((await params).slug);
   if (!post) return {};
-  return {
+  return pageMetadata({
     title: post.title,
     description: post.excerpt,
-    alternates: { canonical: `/blog/${post.slug}` },
+    path: `/blog/${post.slug}`,
+    image: `/blog/${post.slug}/opengraph-image`,
+    type: "article",
     openGraph: {
       type: "article",
-      title: post.title,
-      description: post.excerpt,
       publishedTime: post.publishedAt,
       authors: [post.author],
       tags: post.tags,
     },
-  };
+  });
 }
 
 export default async function BlogPostPage({ params }: Props) {

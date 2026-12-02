@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import { CategoryShowcase } from "@/components/home/CategoryShowcase";
 import { CategoryStrip } from "@/components/home/CategoryStrip";
@@ -23,6 +24,8 @@ import {
   getWorldMap,
 } from "@/lib/data";
 import type { HomeSection } from "@/types";
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 /** Re-check banner schedules (startsAt/endsAt) hourly; the page stays static. */
 export const revalidate = 3600;
