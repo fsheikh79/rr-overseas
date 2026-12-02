@@ -7,10 +7,11 @@ export const playfair = Playfair_Display({
   display: "swap",
 });
 
+// Taglines are always italic at one weight, so only that file is loaded.
 export const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
-  weight: ["500", "600"],
-  style: ["italic", "normal"],
+  weight: "500",
+  style: "italic",
   variable: "--font-cormorant",
   display: "swap",
 });

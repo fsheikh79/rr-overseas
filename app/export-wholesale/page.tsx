@@ -19,6 +19,7 @@ import {
 } from "@/lib/data";
 import type { Incoterm } from "@/types";
 import { pageMetadata } from "@/lib/seo";
+import { ScrollRegion } from "@/components/ui/ScrollRegion";
 
 export const metadata: Metadata = pageMetadata({
   title: "Export & Wholesale",
@@ -71,7 +72,7 @@ export default function ExportWholesalePage() {
         tagline="Who pays for what, at a glance"
         className="bg-pale/60"
       >
-        <div className="overflow-x-auto rounded-card bg-white shadow-soft">
+        <ScrollRegion label="Incoterms comparison" className="rounded-card bg-white shadow-soft">
           <table className="w-full min-w-[36rem] text-sm">
             <caption className="sr-only">
               Costs and responsibilities RR Overseas covers under each Incoterm
@@ -114,7 +115,7 @@ export default function ExportWholesalePage() {
               ))}
             </tbody>
           </table>
-        </div>
+        </ScrollRegion>
         <ul className="mt-6 grid gap-4 md:grid-cols-3">
           {incoterms.map((t) => (
             <li key={t.code} className="rounded-card border border-gold/30 bg-white p-4 text-sm">

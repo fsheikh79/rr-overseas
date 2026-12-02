@@ -17,6 +17,8 @@ interface ProductCardProps {
   /** Heading level for the product name (h3 inside a titled section). */
   headingLevel?: "h2" | "h3";
   sizes?: string;
+  /** Eager, high-priority first image (only for a page's LCP card). */
+  priority?: boolean;
   className?: string;
 }
 
@@ -29,9 +31,13 @@ export function ProductCard({
   product,
   headingLevel: Heading = "h3",
   sizes = "(min-width: 1280px) 25vw, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 80vw",
+  priority = false,
   className,
 }: ProductCardProps) {
   const [current, setCurrent] = useState(0);
+  // Only the first image loads up front; the hover image loads once the
+  // pointer or focus reaches the card, and others as they are tapped through.
+  const [warm, setWarm] = useState(false);
   const href = `/products/${product.slug}`;
   const images = product.images;
   const category = getCategoryBySlug(product.categorySlug);
@@ -39,28 +45,33 @@ export function ProductCard({
 
   return (
     <article
+      onPointerEnter={() => setWarm(true)}
+      onFocus={() => setWarm(true)}
       className={cn(
         "group flex h-full flex-col overflow-hidden rounded-card bg-white shadow-soft transition-transform duration-300 hover:-translate-y-1",
         className,
       )}
     >
       <div className="relative aspect-square overflow-hidden bg-pale">
-        {images.map((img, i) => (
-          <Image
-            key={img.src}
-            src={img.src}
-            alt={i === 0 ? img.alt : ""}
-            fill
-            sizes={sizes}
-            placeholder="blur"
-            blurDataURL={BLUR_DATA_URL}
-            className={cn(
-              "object-cover transition-[opacity,transform] duration-500 group-hover:scale-[1.03]",
-              i === current ? "opacity-100" : "opacity-0",
-              i === 1 && current === 0 && "pointer-fine:group-hover:opacity-100",
-            )}
-          />
-        ))}
+        {images.map((img, i) =>
+          i === 0 || i === current || (i === 1 && warm) ? (
+            <Image
+              key={img.src}
+              src={img.src}
+              alt={i === 0 ? img.alt : ""}
+              fill
+              sizes={sizes}
+              priority={priority && i === 0}
+              placeholder="blur"
+              blurDataURL={BLUR_DATA_URL}
+              className={cn(
+                "object-cover transition-[opacity,transform] duration-500 group-hover:scale-[1.03]",
+                i === current ? "opacity-100" : "opacity-0",
+                i === 1 && current === 0 && "pointer-fine:group-hover:opacity-100",
+              )}
+            />
+          ) : null,
+        )}
 
         {/* Fine pointer: whole image links to the product. */}
         <Link

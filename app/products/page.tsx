@@ -1,11 +1,8 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
 import { CategoryTabs } from "@/components/products/CategoryTabs";
-import { ListingFallback } from "@/components/products/ListingFallback";
 import { ProductListing } from "@/components/products/ProductListing";
 import { Container } from "@/components/ui/Container";
 import { PageHeader } from "@/components/ui/PageHeader";
-import { getProducts } from "@/lib/data";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
@@ -27,9 +24,7 @@ export default function ProductsPage() {
       </PageHeader>
       <section className="py-10 sm:py-14">
         <Container>
-          <Suspense fallback={<ListingFallback products={getProducts()} />}>
-            <ProductListing />
-          </Suspense>
+          <ProductListing />
         </Container>
       </section>
     </>

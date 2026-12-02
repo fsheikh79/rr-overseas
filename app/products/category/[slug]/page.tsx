@@ -1,12 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
 import { CategoryTabs } from "@/components/products/CategoryTabs";
-import { ListingFallback } from "@/components/products/ListingFallback";
 import { ProductListing } from "@/components/products/ProductListing";
 import { Container } from "@/components/ui/Container";
 import { PageHeader } from "@/components/ui/PageHeader";
-import { getCategories, getCategoryBySlug, getProductsByCategory } from "@/lib/data";
+import { getCategories, getCategoryBySlug } from "@/lib/data";
 import { pageMetadata } from "@/lib/seo";
 
 interface Props {
@@ -47,9 +45,7 @@ export default async function CategoryPage({ params }: Props) {
       </PageHeader>
       <section className="py-10 sm:py-14">
         <Container>
-          <Suspense fallback={<ListingFallback products={getProductsByCategory(category.slug)} />}>
-            <ProductListing category={category.slug} />
-          </Suspense>
+          <ProductListing category={category.slug} />
         </Container>
       </section>
     </>

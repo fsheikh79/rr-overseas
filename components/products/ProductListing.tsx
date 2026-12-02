@@ -1,11 +1,10 @@
 "use client";
 
 import { SearchX, Search, SlidersHorizontal, X } from "lucide-react";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useId, useMemo, useRef, useState, useTransition } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { Sheet } from "@/components/ui/Sheet";
-import { ProductCardSkeleton } from "@/components/ui/Skeleton";
 import { useCurrency } from "@/hooks/use-currency";
+import { useUrlSearch } from "@/hooks/use-url-search";
 import {
   getCategoryBySlug,
   getCertifications,
@@ -35,16 +34,13 @@ import { ProductGrid } from "./ProductGrid";
  * filtered view can be bookmarked or shared.
  */
 export function ProductListing({ category }: { category?: string }) {
-  const params = useSearchParams();
-  const router = useRouter();
-  const pathname = usePathname();
-  const [isPending, startTransition] = useTransition();
+  const [search, replaceSearch] = useUrlSearch();
   const [drawerOpen, setDrawerOpen] = useState(false);
   const resultsRef = useRef<HTMLDivElement>(null);
   const searchId = useId();
   const sortId = useId();
 
-  const state = useMemo(() => parseFilters(new URLSearchParams(params.toString())), [params]);
+  const state = useMemo(() => parseFilters(new URLSearchParams(search)), [search]);
   const base = useMemo(
     () => (category ? getProductsByCategory(category) : getProducts()),
     [category],
@@ -57,10 +53,7 @@ export function ProductListing({ category }: { category?: string }) {
   const visible = results.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
   const filterCount = activeFilterCount(state);
 
-  const navigate = (next: FilterState) => {
-    const qs = serializeFilters(next);
-    startTransition(() => router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false }));
-  };
+  const navigate = (next: FilterState) => replaceSearch(serializeFilters(next));
   /** Any filter change returns to page 1. */
   const update = (patch: Partial<FilterState>) => navigate({ ...state, page: 1, ...patch });
   const toggle = (key: ListFilterKey, value: string) => {
@@ -125,6 +118,7 @@ export function ProductListing({ category }: { category?: string }) {
       </aside>
 
       <div ref={resultsRef} className="min-w-0 scroll-mt-28">
+        <h2 className="sr-only">Products</h2>
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
           <div className="relative flex-1">
             <label htmlFor={searchId} className="sr-only">
@@ -190,22 +184,14 @@ export function ProductListing({ category }: { category?: string }) {
         </div>
 
         <div className="mt-6">
-          {isPending ? (
-            <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3" aria-busy="true">
-              {Array.from({ length: Math.min(PAGE_SIZE, Math.max(visible.length, 3)) }, (_, i) => (
-                <ProductCardSkeleton key={i} />
-              ))}
-            </div>
-          ) : visible.length > 0 ? (
-            <ProductGrid products={visible} />
+          {visible.length > 0 ? (
+            <ProductGrid products={visible} priorityFirst />
           ) : (
             <EmptyState onClear={clearAll} hasQuery={Boolean(state.q)} />
           )}
         </div>
 
-        {totalPages > 1 && !isPending && (
-          <Pagination page={page} totalPages={totalPages} onChange={goToPage} />
-        )}
+        {totalPages > 1 && <Pagination page={page} totalPages={totalPages} onChange={goToPage} />}
       </div>
 
       <Sheet

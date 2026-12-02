@@ -10,6 +10,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { siteConfig } from "@/config/site";
 import { getCertifications, getQualityContent } from "@/lib/data";
 import { pageMetadata } from "@/lib/seo";
+import { ScrollRegion } from "@/components/ui/ScrollRegion";
 
 export const metadata: Metadata = pageMetadata({
   title: "Quality & Compliance",
@@ -29,9 +30,12 @@ export default function QualityCompliancePage() {
         breadcrumbs={[{ label: "Quality & Compliance" }]}
       />
 
-      <section aria-label="Our quality promise" className="py-14 lg:py-20">
+      <section aria-labelledby="promise-title" className="py-14 lg:py-20">
         <Container className="grid items-center gap-10 lg:grid-cols-[1fr_1fr]">
           <div>
+            <h2 id="promise-title" className="sr-only">
+              Our quality promise
+            </h2>
             {quality.intro.map((p) => (
               <p key={p.slice(0, 24)} className="text-lg text-ink/90">
                 {p}
@@ -80,7 +84,7 @@ export default function QualityCompliancePage() {
       </Section>
 
       <Section id="lab-testing" title="Lab Testing" tagline="What we check in every batch">
-        <div className="overflow-x-auto rounded-card bg-white shadow-soft">
+        <ScrollRegion label="Lab testing table" className="rounded-card bg-white shadow-soft">
           <table className="w-full min-w-[36rem] text-sm">
             <caption className="sr-only">Batch release tests, methods and limits</caption>
             <thead>
@@ -108,7 +112,7 @@ export default function QualityCompliancePage() {
               ))}
             </tbody>
           </table>
-        </div>
+        </ScrollRegion>
       </Section>
 
       <Section

@@ -13,7 +13,7 @@ export function CategoryTabs({ active }: { active?: string }) {
     })),
   ];
   return (
-    <nav aria-label="Product categories" className="mt-6">
+    <nav aria-label="Browse by category" className="mt-6">
       <ul className="flex flex-wrap justify-center gap-2">
         {tabs.map((tab) => {
           const current = tab.slug === active;

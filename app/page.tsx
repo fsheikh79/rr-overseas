@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
 import { CategoryShowcase } from "@/components/home/CategoryShowcase";
 import { CategoryStrip } from "@/components/home/CategoryStrip";
 import { CountryMarquee } from "@/components/home/CountryMarquee";
@@ -104,11 +103,9 @@ export default function HomePage() {
   const popup = getActiveBanner("popup");
   return (
     <>
-      {/* One Suspense boundary per section lets React hydrate them in separate,
-          interruptible chunks instead of one long main-thread task. */}
-      {getHomepageContent().sections.map((section, i) => (
-        <Suspense key={i}>{renderSection(section, i)}</Suspense>
-      ))}
+      {/* Sections render in document order (no per-section Suspense): streamed
+          out-of-order boundaries painted late and shifted the footer (CLS). */}
+      {getHomepageContent().sections.map((section, i) => renderSection(section, i))}
       {popup && <PromoPopup banner={popup} />}
     </>
   );

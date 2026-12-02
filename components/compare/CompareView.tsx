@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useId, useState, type ReactNode } from "react";
 import { Price } from "@/components/product/Price";
 import { Rating } from "@/components/product/Rating";
+import { ScrollRegion } from "@/components/ui/ScrollRegion";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { useStoreReady } from "@/hooks/use-store-ready";
 import {
@@ -115,7 +116,7 @@ export function CompareView() {
         </button>
       </div>
 
-      <div className="overflow-x-auto rounded-card bg-white shadow-soft">
+      <ScrollRegion label="Product comparison" className="rounded-card bg-white shadow-soft">
         <table className="w-full min-w-[40rem] table-fixed border-collapse text-sm">
           <caption className="sr-only">
             Comparison of {products.map((p) => p.name).join(", ")}
@@ -231,7 +232,7 @@ export function CompareView() {
             </tr>
           </tbody>
         </table>
-      </div>
+      </ScrollRegion>
       {rows.length === 0 && (
         <p className="mt-4 text-center text-sm text-muted">These products match on every row.</p>
       )}

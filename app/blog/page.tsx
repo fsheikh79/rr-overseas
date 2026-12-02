@@ -23,6 +23,7 @@ export default function BlogPage() {
       />
       <section className="py-12 sm:py-16">
         <Container>
+          <h2 className="sr-only">Latest articles</h2>
           <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {posts.map((post) => (
               <li key={post.id}>

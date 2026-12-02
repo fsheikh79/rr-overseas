@@ -4,7 +4,7 @@ import { BrandIcon } from "@/components/ui/BrandIcons";
 import { Logo } from "@/components/ui/Logo";
 import { siteConfig } from "@/config/site";
 import { getCategories, getCertifications, getFooterQuickLinks, getLegalLinks } from "@/lib/data";
-import { NewsletterForm } from "./NewsletterForm";
+import { LazyNewsletterForm } from "./LazyNewsletterForm";
 
 function FooterHeading({ children }: { children: React.ReactNode }) {
   return (
@@ -82,7 +82,7 @@ export function Footer() {
           <p className="mb-4 text-sm text-white/80">
             New launches, export updates and beauty insights. No spam, ever.
           </p>
-          <NewsletterForm />
+          <LazyNewsletterForm />
           <ul aria-label="Social media" className="mt-6 flex gap-2.5">
             {siteConfig.social.map((s) => (
               <li key={s.label}>
