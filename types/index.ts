@@ -30,7 +30,7 @@ export interface Category {
 }
 
 export interface PriceTier {
-  /** Minimum quantity (units) for this tier. */
+  /** Minimum quantity (in the product's `moqUnit`) for this tier. */
   minQty: number;
   /** Price per unit in INR. */
   unitPriceINR: number;
@@ -45,6 +45,23 @@ export interface Variant {
   priceINR: number;
   compareAtPriceINR?: number;
   inStock: boolean;
+  /** Net weight/volume of one pack in kg (1 L counted as 1 kg); used for MOQ and shipping. */
+  weightKg: number;
+  /** Index into `Product.images` of this variant's pack shot. */
+  imageIndex: number;
+}
+
+export type SkinType = "Normal" | "Oily" | "Dry" | "Combination" | "Sensitive";
+
+export interface ProductSpec {
+  label: string;
+  value: string;
+}
+
+export interface ProductVideo {
+  src: string;
+  poster: string;
+  title: string;
 }
 
 export interface Product {
@@ -57,13 +74,23 @@ export interface Product {
   description: string;
   images: ImageAsset[];
   variants: Variant[];
-  /** Minimum order quantity for wholesale / export. */
+  /**
+   * Minimum order quantity for wholesale / export, counted across all variants:
+   * packs when `moqUnit` is "units", total net weight when it is "kg".
+   */
   moq: number;
-  moqUnit: string;
+  moqUnit: "units" | "kg";
   bulkPricing: PriceTier[];
   ingredients: string[];
   benefits: string[];
   howToUse?: string;
+  /** Filter facets. */
+  skinTypes: SkinType[];
+  keyIngredients: string[];
+  certificationIds: string[];
+  packaging: string[];
+  specs: ProductSpec[];
+  video?: ProductVideo;
   rating: number;
   reviewCount: number;
   tags: string[];
@@ -233,3 +260,36 @@ export interface SocialLink {
   label: "Facebook" | "Instagram" | "LinkedIn" | "YouTube" | "X";
   href: string;
 }
+
+export type Region = Country["region"];
+export type ShippingMode = "sea" | "air";
+export type IncotermCode = "EXW" | "FOB" | "CIF";
+
+export interface ShippingZone {
+  region: Region;
+  /** Port the rates are quoted to. */
+  port: string;
+  rates: Record<ShippingMode, { perKgINR: number; minINR: number; transitDays: string }>;
+}
+
+export interface Incoterm {
+  code: IncotermCode;
+  name: string;
+  description: string;
+  /** Which costs the seller pays (and adds to the invoice). */
+  includes: { inland: boolean; freight: boolean; insurance: boolean };
+}
+
+export interface ShippingSettings {
+  /** Inland haulage Bhavnagar -> Mundra/Pipavav port. */
+  inlandPerKgINR: number;
+  inlandMinINR: number;
+  /** Marine insurance as a share of goods + freight (CIF). */
+  insuranceRate: number;
+  /** Gross weight = net weight x this factor (cartons, pallets). */
+  packagingFactor: number;
+}
+
+/** One item in a product gallery. */
+export type ProductMedia =
+  ({ type: "image" } & ImageAsset) | ({ type: "video"; alt: string } & ProductVideo);

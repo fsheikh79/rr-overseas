@@ -1,9 +1,10 @@
 "use client";
 
-import { GitCompareArrows, Heart } from "lucide-react";
+import { Eye, GitCompareArrows, Heart } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { COMPARE_LIMIT, useCompareStore } from "@/store/compare";
 import { toast } from "@/store/toast";
+import { useUiStore } from "@/store/ui";
 import { useWishlistStore } from "@/store/wishlist";
 import type { Product } from "@/types";
 
@@ -70,6 +71,21 @@ export function CompareButton({ product, className }: { product: Product; classN
       )}
     >
       <GitCompareArrows aria-hidden className="h-4 w-4" />
+    </button>
+  );
+}
+
+export function QuickViewButton({ product, className }: { product: Product; className?: string }) {
+  const open = useUiStore((s) => s.openQuickView);
+  return (
+    <button
+      type="button"
+      aria-haspopup="dialog"
+      aria-label={`Quick view: ${product.name}`}
+      onClick={() => open(product.id)}
+      className={cn(iconButton, "border-gold/30 text-forest", className)}
+    >
+      <Eye aria-hidden className="h-4 w-4" />
     </button>
   );
 }

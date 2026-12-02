@@ -56,10 +56,12 @@ def make(rel, w, h, label):
 def scan(file):
     return open(os.path.join(ROOT, "data", file), encoding="utf-8").read()
 
-# Products: images("<slug>", "<Name>") -> 2 angles, 1200x1200
-for slug, name in re.findall(r'images\("([^"]+)",\s*"([^"]+)"\)', scan("products.ts")):
-    for i in (1, 2):
-        make(f"/images/products/{slug}-{i}.jpg", 1200, 1200, f"{name} ({'front' if i == 1 else 'back'})")
+# Products: images("<slug>", "<Name>", ["<pack 1>", ...]) -> 1200x1200 each:
+# first pack shot, back label, then the other variants' pack shots.
+for slug, name, packs in re.findall(r'images\("([^"]+)",\s*"([^"]+)",\s*\[(.*?)\]', scan("products.ts"), re.S):
+    packs = re.findall(r'"([^"]+)"', packs)
+    for i, view in enumerate([packs[0], "back label", *packs[1:]], start=1):
+        make(f"/images/products/{slug}-{i}.jpg", 1200, 1200, f"{name}: {view}")
 
 # Categories: img("<slug>", "<Name>") -> 800x600
 for slug, name in re.findall(r'img\("([^"]+)",\s*"([^"]+)"\)', scan("categories.ts")):

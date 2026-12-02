@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useHydrated } from "@/hooks/use-hydrated";
 import { selectCartCount, useCartStore } from "@/store/cart";
 import { useCompareStore } from "@/store/compare";
+import { useUiStore } from "@/store/ui";
 import { useWishlistStore } from "@/store/wishlist";
 
 /** Live counts for header icons; zero until hydrated to avoid SSR mismatch. */
@@ -32,14 +33,7 @@ export function CountLink({ href, label, icon: Icon, count, className }: CountLi
       aria-label={`${label}${count ? `, ${count} item${count > 1 ? "s" : ""}` : ""}`}
     >
       <Icon aria-hidden className="h-5 w-5" />
-      {count > 0 && (
-        <span
-          aria-hidden
-          className="absolute -top-0.5 -right-0.5 flex h-[1.1rem] min-w-[1.1rem] items-center justify-center rounded-full bg-gold-dark px-1 text-[0.65rem] font-bold text-white"
-        >
-          {count > 99 ? "99+" : count}
-        </span>
-      )}
+      <CountBadge count={count} />
     </Link>
   );
 }
@@ -62,7 +56,36 @@ export function HeaderActions() {
         count={counts.compare}
         className="hidden sm:inline-flex"
       />
-      <CountLink href="/cart" label="Cart" icon={ShoppingBag} count={counts.cart} />
+      <CartButton count={counts.cart} />
     </>
+  );
+}
+
+/** Opens the mini-cart drawer (the full cart page is linked from inside it). */
+function CartButton({ count }: { count: number }) {
+  const setCartOpen = useUiStore((s) => s.setCartOpen);
+  return (
+    <button
+      type="button"
+      onClick={() => setCartOpen(true)}
+      aria-haspopup="dialog"
+      className="relative rounded-full p-2 text-forest hover:bg-pale"
+      aria-label={`Cart${count ? `, ${count} item${count > 1 ? "s" : ""}` : ""}`}
+    >
+      <ShoppingBag aria-hidden className="h-5 w-5" />
+      <CountBadge count={count} />
+    </button>
+  );
+}
+
+function CountBadge({ count }: { count: number }) {
+  if (count === 0) return null;
+  return (
+    <span
+      aria-hidden
+      className="absolute -top-0.5 -right-0.5 flex h-[1.1rem] min-w-[1.1rem] items-center justify-center rounded-full bg-gold-dark px-1 text-[0.65rem] font-bold text-white"
+    >
+      {count > 99 ? "99+" : count}
+    </span>
   );
 }

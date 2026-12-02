@@ -9,9 +9,11 @@ export function createProductSearch(products: Product[]) {
       { name: "tags", weight: 0.2 },
       { name: "categorySlug", weight: 0.1 },
       { name: "shortDescription", weight: 0.1 },
-      { name: "ingredients", weight: 0.1 },
+      { name: "ingredients", weight: 0.05 },
+      { name: "keyIngredients", weight: 0.1 },
     ],
-    threshold: 0.35,
+    // Tolerates typos such as "alovera" or "bentonit".
+    threshold: 0.4,
     ignoreLocation: true,
   });
 }

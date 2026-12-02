@@ -47,4 +47,5 @@ export const useCartStore = create<CartState>()(
   ),
 );
 
-export const selectCartCount = (s: CartState) => s.items.reduce((n, i) => n + i.quantity, 0);
+/** Number of cart lines (wholesale quantities make a pack count meaningless as a badge). */
+export const selectCartCount = (s: CartState) => s.items.length;

@@ -13,6 +13,7 @@ import { faqs } from "@/data/faqs";
 import { homepage } from "@/data/homepage";
 import { footerQuickLinks, legalLinks, mainNav } from "@/data/navigation";
 import { products } from "@/data/products";
+import { incoterms, shippingSettings, shippingZones } from "@/data/shipping";
 import { testimonials } from "@/data/testimonials";
 import { worldMap } from "@/data/world-map";
 import type {
@@ -22,7 +23,11 @@ import type {
   Country,
   CurrencyCode,
   FAQ,
+  IncotermCode,
   Product,
+  ProductMedia,
+  Region,
+  SkinType,
 } from "@/types";
 
 /* Products */
@@ -59,6 +64,28 @@ export const getRelatedProducts = (product: Product, limit = 4) =>
 export const getStartingPrice = (product: Product) =>
   Math.min(...product.variants.map((v) => v.priceINR));
 
+export const getVariant = (product: Product, variantId: string) =>
+  product.variants.find((v) => v.id === variantId);
+
+const SKIN_TYPES: SkinType[] = ["Normal", "Oily", "Dry", "Combination", "Sensitive"];
+const unique = (values: string[]) => [...new Set(values)].sort((a, b) => a.localeCompare(b));
+
+/** Filter options for a product listing, derived from the products it shows. */
+export const getProductFacets = (list: Product[] = products) => ({
+  skinTypes: SKIN_TYPES.filter((t) => list.some((p) => p.skinTypes.includes(t))),
+  ingredients: unique(list.flatMap((p) => p.keyIngredients)),
+  certifications: certifications.filter((c) => list.some((p) => p.certificationIds.includes(c.id))),
+  packaging: unique(list.flatMap((p) => p.packaging)),
+});
+
+/** Gallery items: all images, then the product video if there is one. */
+export const getProductMedia = (product: Product): ProductMedia[] => [
+  ...product.images.map((img) => ({ type: "image" as const, ...img })),
+  ...(product.video
+    ? [{ type: "video" as const, alt: product.video.title, ...product.video }]
+    : []),
+];
+
 /* Categories */
 export const getCategories = () => [...categories].sort((a, b) => a.order - b.order);
 export const getCategoryBySlug = (slug: string) => categories.find((c) => c.slug === slug);
@@ -88,6 +115,8 @@ export const getTestimonials = () => testimonials;
 
 /* Trust & export */
 export const getCertifications = () => certifications;
+export const getCertificationsByIds = (ids: string[]) =>
+  certifications.filter((c) => ids.includes(c.id));
 export const getCountries = () => countries;
 export const getWorldMap = () => worldMap;
 export const getCountriesByRegion = () =>
@@ -98,6 +127,15 @@ export const getCountriesByRegion = () =>
     },
     { "Middle East": [], Europe: [], "North America": [], "Asia Pacific": [], Africa: [] },
   );
+
+/* Shipping (static demo rates) */
+export const getShippingZones = () => shippingZones;
+export const getShippingZone = (region: Region) => shippingZones.find((z) => z.region === region);
+export const getIncoterms = () => incoterms;
+export const getIncoterm = (code: IncotermCode) =>
+  incoterms.find((i) => i.code === code) ?? incoterms[0];
+export const getShippingSettings = () => shippingSettings;
+export const getCountryByCode = (code: string) => countries.find((c) => c.code === code);
 
 /* Support content */
 export const getFaqs = (category?: FAQ["category"]) =>

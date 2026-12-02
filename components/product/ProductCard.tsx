@@ -9,7 +9,7 @@ import { BLUR_DATA_URL } from "@/lib/images";
 import { cn } from "@/lib/utils";
 import type { Product } from "@/types";
 import { Price } from "./Price";
-import { CompareButton, WishlistButton } from "./ProductActions";
+import { CompareButton, QuickViewButton, WishlistButton } from "./ProductActions";
 import { Rating } from "./Rating";
 
 interface ProductCardProps {
@@ -98,6 +98,7 @@ export function ProductCard({
         <div className="absolute top-3 right-3 flex flex-col gap-2">
           <WishlistButton product={product} />
           <CompareButton product={product} />
+          <QuickViewButton product={product} />
         </div>
 
         {images.length > 1 && (

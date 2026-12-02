@@ -1,13 +1,24 @@
-import type { Product, PriceTier, Variant } from "@/types";
+import type { PriceTier, Product, ProductSpec, Variant } from "@/types";
 
-/** Builds the standard 2-angle image set (1200x1200) for a product slug. */
-const images = (slug: string, name: string, angles = ["front", "back"]) =>
-  angles.map((angle, i) => ({
+/**
+ * Image layout per product (1200x1200 each): [first variant pack shot, back
+ * label, pack shots of the remaining variants]. Each variant's `imageIndex`
+ * points at its own pack shot, so the gallery switches with the variant.
+ */
+const images = (slug: string, name: string, packs: string[]) =>
+  [packs[0], "back label", ...packs.slice(1)].map((view, i) => ({
     src: `/images/products/${slug}-${i + 1}.jpg`,
-    alt: `WRAQAH ${name}, ${angle} view`,
+    alt: `WRAQAH ${name}, ${view}`,
     width: 1200,
     height: 1200,
   }));
+
+/** "250g" -> 0.25, "5l" -> 5, "100ml" -> 0.1 (1 L counted as 1 kg). */
+const toKg = (size: string) => {
+  const [, amount, unit] = /^([\d.]+)(kg|g|ml|l)$/.exec(size) ?? [];
+  const n = Number(amount);
+  return unit === "kg" || unit === "l" ? n : n / 1000;
+};
 
 /** Builds variants from [label, size, priceINR, compareAtINR?] tuples. */
 const variants = (prefix: string, rows: [string, string, number, number?][]): Variant[] =>
@@ -19,6 +30,8 @@ const variants = (prefix: string, rows: [string, string, number, number?][]): Va
     priceINR,
     compareAtPriceINR,
     inStock: true,
+    weightKg: toKg(size),
+    imageIndex: i === 0 ? 0 : i + 1,
   }));
 
 /** Builds 3 bulk tiers from a base unit price (8% / 15% / 22% off). */
@@ -26,6 +39,15 @@ const tiers = (moq: number, base: number): PriceTier[] => [
   { minQty: moq, unitPriceINR: Math.round(base * 0.92) },
   { minQty: moq * 5, unitPriceINR: Math.round(base * 0.85) },
   { minQty: moq * 20, unitPriceINR: Math.round(base * 0.78) },
+];
+
+/** Specs shared by every product, plus product-specific rows. */
+const specs = (form: string, shelfLife: string, hsCode: string, extra: ProductSpec[] = []) => [
+  { label: "Form", value: form },
+  { label: "Shelf life", value: shelfLife },
+  { label: "Origin", value: "Bhavnagar, Gujarat, India" },
+  { label: "HS code", value: hsCode },
+  ...extra,
 ];
 
 export const products: Product[] = [
@@ -38,7 +60,11 @@ export const products: Product[] = [
     shortDescription: "Cold-processed 99% pure aloe gel for face, body and hair.",
     description:
       "Our flagship gel is made from inner-leaf fillet of organically grown Aloe barbadensis miller. Non-sticky, fragrance-free and suitable for all skin types including sensitive skin.",
-    images: images("pure-aloe-vera-gel", "Pure Aloe Vera Gel"),
+    images: images("pure-aloe-vera-gel", "Pure Aloe Vera Gel", [
+      "100 g Tube",
+      "250 g Jar",
+      "1 kg Bulk Tub",
+    ]),
     variants: variants("alo1", [
       ["100 g Tube", "100g", 199, 249],
       ["250 g Jar", "250g", 399, 499],
@@ -63,6 +89,19 @@ export const products: Product[] = [
     rating: 4.8,
     reviewCount: 412,
     tags: ["aloe", "gel", "soothing", "hydration", "vegan"],
+    skinTypes: ["Normal", "Oily", "Dry", "Combination", "Sensitive"],
+    keyIngredients: ["Aloe Vera"],
+    certificationIds: ["c-gmp", "c-iso", "c-halal", "c-cruelty-free"],
+    packaging: ["Tube", "Jar", "Bulk tub", "Private label"],
+    specs: specs("Clear gel", "24 months", "1302 19", [
+      { label: "pH", value: "5.5 – 6.5" },
+      { label: "Fragrance", value: "None" },
+    ]),
+    video: {
+      src: "/videos/pure-aloe-vera-gel.mp4",
+      poster: "/images/products/pure-aloe-vera-gel-1.jpg",
+      title: "How our aloe gel is cold-processed",
+    },
     badges: ["Bestseller", "Export Favourite"],
     featured: true,
     createdAt: "2024-02-10",
@@ -76,7 +115,10 @@ export const products: Product[] = [
     shortDescription: "Aloe blended with cucumber extract for an instant cooling effect.",
     description:
       "A refreshing after-sun gel that pairs aloe with cucumber and mint to cool, hydrate and tone summer-stressed skin.",
-    images: images("aloe-vera-cucumber-gel", "Aloe Vera & Cucumber Gel"),
+    images: images("aloe-vera-cucumber-gel", "Aloe Vera & Cucumber Gel", [
+      "150 g Tube",
+      "300 g Jar",
+    ]),
     variants: variants("alo2", [
       ["150 g Tube", "150g", 249, 299],
       ["300 g Jar", "300g", 449],
@@ -94,6 +136,13 @@ export const products: Product[] = [
     rating: 4.6,
     reviewCount: 187,
     tags: ["aloe", "cucumber", "cooling", "after-sun"],
+    skinTypes: ["Normal", "Oily", "Combination"],
+    keyIngredients: ["Aloe Vera", "Cucumber"],
+    certificationIds: ["c-gmp", "c-halal", "c-cruelty-free"],
+    packaging: ["Tube", "Jar", "Private label"],
+    specs: specs("Light gel", "24 months", "3304 99", [
+      { label: "Fragrance", value: "Natural mint" },
+    ]),
     badges: ["New"],
     createdAt: "2025-04-18",
   },
@@ -106,7 +155,7 @@ export const products: Product[] = [
     shortDescription: "Kashmiri saffron and aloe for radiant, even-toned skin.",
     description:
       "An overnight brightening gel infused with real Kashmiri saffron strands and turmeric to reveal a natural glow.",
-    images: images("aloe-vera-saffron-gel", "Aloe Vera Saffron Gel"),
+    images: images("aloe-vera-saffron-gel", "Aloe Vera Saffron Gel", ["100 g Jar", "200 g Jar"]),
     variants: variants("alo3", [
       ["100 g Jar", "100g", 349, 399],
       ["200 g Jar", "200g", 599],
@@ -124,6 +173,11 @@ export const products: Product[] = [
     rating: 4.7,
     reviewCount: 129,
     tags: ["aloe", "saffron", "brightening", "glow"],
+    skinTypes: ["Normal", "Dry", "Combination"],
+    keyIngredients: ["Aloe Vera", "Saffron"],
+    certificationIds: ["c-gmp", "c-ayush", "c-cruelty-free"],
+    packaging: ["Jar", "Private label"],
+    specs: specs("Gel", "18 months", "3304 99"),
     featured: true,
     createdAt: "2024-11-02",
   },
@@ -136,7 +190,11 @@ export const products: Product[] = [
     shortDescription: "Ultra-fine 200 mesh clay for detox face and hair masks.",
     description:
       "Sun-dried, triple-sieved sodium bentonite from Kutch. Highly absorbent and swells beautifully for smooth, mouldable masks.",
-    images: images("sodium-bentonite-clay", "Sodium Bentonite Clay"),
+    images: images("sodium-bentonite-clay", "Sodium Bentonite Clay", [
+      "200 g Pouch",
+      "500 g Jar",
+      "25 kg Bag",
+    ]),
     variants: variants("cly1", [
       ["200 g Pouch", "200g", 179],
       ["500 g Jar", "500g", 349, 399],
@@ -156,6 +214,13 @@ export const products: Product[] = [
     rating: 4.7,
     reviewCount: 266,
     tags: ["clay", "detox", "mask", "oily skin"],
+    skinTypes: ["Oily", "Combination"],
+    keyIngredients: ["Bentonite Clay"],
+    certificationIds: ["c-iso", "c-halal", "c-iec"],
+    packaging: ["Pouch", "Jar", "Bulk bag"],
+    specs: specs("Fine powder (200 mesh)", "36 months", "2508 10", [
+      { label: "Moisture", value: "≤ 10%" },
+    ]),
     badges: ["Bestseller"],
     featured: true,
     createdAt: "2023-09-15",
@@ -169,7 +234,10 @@ export const products: Product[] = [
     shortDescription: "Mineral-rich calcium bentonite for sensitive skin.",
     description:
       "A softer, mineral-dense clay suited for sensitive skin, body wraps and foot soaks. Tested for heavy metals in every batch.",
-    images: images("calcium-bentonite-clay", "Calcium Bentonite Clay"),
+    images: images("calcium-bentonite-clay", "Calcium Bentonite Clay", [
+      "250 g Pouch",
+      "1 kg Pouch",
+    ]),
     variants: variants("cly2", [
       ["250 g Pouch", "250g", 229],
       ["1 kg Pouch", "1kg", 699, 799],
@@ -182,6 +250,11 @@ export const products: Product[] = [
     rating: 4.5,
     reviewCount: 98,
     tags: ["clay", "sensitive", "body wrap", "minerals"],
+    skinTypes: ["Normal", "Sensitive", "Combination"],
+    keyIngredients: ["Bentonite Clay"],
+    certificationIds: ["c-iso", "c-halal", "c-iec"],
+    packaging: ["Pouch", "Bulk bag"],
+    specs: specs("Fine powder (200 mesh)", "36 months", "2508 10"),
     badges: ["Organic"],
     createdAt: "2024-05-21",
   },
@@ -194,7 +267,10 @@ export const products: Product[] = [
     shortDescription: "Soap-free gel cleanser for clear, acne-free skin.",
     description:
       "A pH-balanced foaming gel with neem, tulsi and tea tree that cleans deeply without stripping natural oils.",
-    images: images("neem-tulsi-face-wash", "Neem & Tulsi Face Wash"),
+    images: images("neem-tulsi-face-wash", "Neem & Tulsi Face Wash", [
+      "100 ml Tube",
+      "200 ml Pump",
+    ]),
     variants: variants("skn1", [
       ["100 ml Tube", "100ml", 179, 220],
       ["200 ml Pump", "200ml", 299],
@@ -212,6 +288,11 @@ export const products: Product[] = [
     rating: 4.6,
     reviewCount: 341,
     tags: ["face wash", "neem", "acne", "oily skin"],
+    skinTypes: ["Oily", "Combination"],
+    keyIngredients: ["Neem", "Tulsi"],
+    certificationIds: ["c-gmp", "c-ayush", "c-halal", "c-cruelty-free"],
+    packaging: ["Tube", "Pump bottle", "Private label"],
+    specs: specs("Gel cleanser", "24 months", "3401 30", [{ label: "Sulphates", value: "Free" }]),
     badges: ["Bestseller"],
     featured: true,
     createdAt: "2023-12-01",
@@ -225,7 +306,10 @@ export const products: Product[] = [
     shortDescription: "Ayurvedic saffron oil serum for luminous skin.",
     description:
       "A classical Kumkumadi Tailam formula with saffron, sandalwood and 16 herbs, lightened for modern daily use.",
-    images: images("kumkumadi-radiance-serum", "Kumkumadi Radiance Serum"),
+    images: images("kumkumadi-radiance-serum", "Kumkumadi Radiance Serum", [
+      "15 ml Dropper",
+      "30 ml Dropper",
+    ]),
     variants: variants("skn2", [
       ["15 ml Dropper", "15ml", 599, 749],
       ["30 ml Dropper", "30ml", 999],
@@ -243,6 +327,11 @@ export const products: Product[] = [
     rating: 4.9,
     reviewCount: 203,
     tags: ["serum", "saffron", "ayurveda", "anti-ageing"],
+    skinTypes: ["Normal", "Dry", "Combination"],
+    keyIngredients: ["Saffron", "Sandalwood"],
+    certificationIds: ["c-gmp", "c-ayush", "c-cruelty-free"],
+    packaging: ["Dropper bottle", "Gift box", "Private label"],
+    specs: specs("Oil serum", "24 months", "3304 99"),
     badges: ["Export Favourite"],
     featured: true,
     createdAt: "2024-08-09",
@@ -256,7 +345,10 @@ export const products: Product[] = [
     shortDescription: "Lightweight cream with rose water and sandalwood.",
     description:
       "A fast-absorbing day cream that hydrates for 24 hours, with Kannauj rose water and pure sandalwood oil.",
-    images: images("rose-sandalwood-moisturiser", "Rose & Sandalwood Moisturiser"),
+    images: images("rose-sandalwood-moisturiser", "Rose & Sandalwood Moisturiser", [
+      "50 g Jar",
+      "100 g Jar",
+    ]),
     variants: variants("skn3", [
       ["50 g Jar", "50g", 349, 399],
       ["100 g Jar", "100g", 549],
@@ -269,6 +361,11 @@ export const products: Product[] = [
     rating: 4.5,
     reviewCount: 156,
     tags: ["moisturiser", "rose", "sandalwood", "dry skin"],
+    skinTypes: ["Normal", "Dry", "Sensitive"],
+    keyIngredients: ["Rose", "Sandalwood"],
+    certificationIds: ["c-gmp", "c-halal", "c-cruelty-free"],
+    packaging: ["Jar", "Private label"],
+    specs: specs("Cream", "24 months", "3304 99"),
     createdAt: "2024-03-30",
   },
   {
@@ -280,7 +377,11 @@ export const products: Product[] = [
     shortDescription: "Slow-cooked Ayurvedic oil for stronger, thicker hair.",
     description:
       "Prepared the traditional tailapaka way: bhringraj, amla and brahmi slow-cooked in cold-pressed sesame and coconut oils.",
-    images: images("bhringraj-amla-hair-oil", "Bhringraj & Amla Hair Oil"),
+    images: images("bhringraj-amla-hair-oil", "Bhringraj & Amla Hair Oil", [
+      "100 ml Bottle",
+      "200 ml Bottle",
+      "5 L Can",
+    ]),
     variants: variants("hr1", [
       ["100 ml Bottle", "100ml", 249, 299],
       ["200 ml Bottle", "200ml", 429],
@@ -300,6 +401,11 @@ export const products: Product[] = [
     rating: 4.8,
     reviewCount: 389,
     tags: ["hair oil", "bhringraj", "amla", "hair fall"],
+    skinTypes: ["Normal", "Dry"],
+    keyIngredients: ["Bhringraj", "Amla"],
+    certificationIds: ["c-gmp", "c-ayush", "c-halal"],
+    packaging: ["Bottle", "Bulk can", "Private label"],
+    specs: specs("Herbal oil", "24 months", "3305 90"),
     badges: ["Bestseller", "Export Favourite"],
     featured: true,
     createdAt: "2023-07-12",
@@ -313,7 +419,10 @@ export const products: Product[] = [
     shortDescription: "Sulphate-free shampoo for hair growth and shine.",
     description:
       "A gentle cleansing shampoo with red onion extract and kalonji oil to strengthen roots and add natural shine.",
-    images: images("onion-black-seed-shampoo", "Onion & Black Seed Shampoo"),
+    images: images("onion-black-seed-shampoo", "Onion & Black Seed Shampoo", [
+      "200 ml Bottle",
+      "400 ml Bottle",
+    ]),
     variants: variants("hr2", [
       ["200 ml Bottle", "200ml", 299, 349],
       ["400 ml Bottle", "400ml", 499],
@@ -331,6 +440,11 @@ export const products: Product[] = [
     rating: 4.4,
     reviewCount: 172,
     tags: ["shampoo", "onion", "hair growth", "sulphate free"],
+    skinTypes: ["Normal", "Oily"],
+    keyIngredients: ["Onion", "Black Seed"],
+    certificationIds: ["c-gmp", "c-halal", "c-cruelty-free"],
+    packaging: ["Bottle", "Private label"],
+    specs: specs("Liquid", "24 months", "3305 10", [{ label: "Sulphates", value: "Free" }]),
     createdAt: "2024-10-05",
   },
   {
@@ -342,7 +456,7 @@ export const products: Product[] = [
     shortDescription: "Deep-conditioning mask for dry, frizzy hair.",
     description:
       "A rich, creamy mask with hibiscus flower, fenugreek and shea butter that restores softness to dry and colour-treated hair.",
-    images: images("hibiscus-hair-mask", "Hibiscus Hair Mask"),
+    images: images("hibiscus-hair-mask", "Hibiscus Hair Mask", ["200 g Jar"]),
     variants: variants("hr3", [["200 g Jar", "200g", 399, 449]]),
     moq: 300,
     moqUnit: "units",
@@ -357,6 +471,11 @@ export const products: Product[] = [
     rating: 4.6,
     reviewCount: 88,
     tags: ["hair mask", "hibiscus", "frizz", "conditioning"],
+    skinTypes: ["Normal", "Dry"],
+    keyIngredients: ["Hibiscus", "Amla"],
+    certificationIds: ["c-gmp", "c-cruelty-free"],
+    packaging: ["Jar", "Private label"],
+    specs: specs("Cream mask", "18 months", "3305 90"),
     badges: ["New"],
     createdAt: "2025-06-14",
   },
@@ -369,7 +488,7 @@ export const products: Product[] = [
     shortDescription: "Natural oil-absorbing clay for glowing skin.",
     description:
       "Finely milled Fuller's earth from Rajasthan, free of additives and tested for microbial purity.",
-    images: images("multani-mitti-powder", "Multani Mitti Powder"),
+    images: images("multani-mitti-powder", "Multani Mitti Powder", ["100 g Pouch", "500 g Pouch"]),
     variants: variants("hb1", [
       ["100 g Pouch", "100g", 99],
       ["500 g Pouch", "500g", 299, 349],
@@ -382,6 +501,11 @@ export const products: Product[] = [
     rating: 4.5,
     reviewCount: 214,
     tags: ["multani mitti", "clay", "oily skin", "herbal"],
+    skinTypes: ["Oily", "Combination"],
+    keyIngredients: ["Multani Mitti"],
+    certificationIds: ["c-iso", "c-ayush", "c-iec"],
+    packaging: ["Pouch", "Bulk bag"],
+    specs: specs("Fine powder", "36 months", "2508 40"),
     badges: ["Organic"],
     createdAt: "2023-05-04",
   },
@@ -394,7 +518,7 @@ export const products: Product[] = [
     shortDescription: "Traditional bridal ubtan with turmeric and sandalwood.",
     description:
       "A time-honoured Indian beauty ritual: gram flour, turmeric, sandalwood and rose petals to exfoliate and brighten.",
-    images: images("haldi-chandan-ubtan", "Haldi Chandan Ubtan"),
+    images: images("haldi-chandan-ubtan", "Haldi Chandan Ubtan", ["100 g Jar", "250 g Jar"]),
     variants: variants("hb2", [
       ["100 g Jar", "100g", 249, 299],
       ["250 g Jar", "250g", 499],
@@ -412,6 +536,11 @@ export const products: Product[] = [
     rating: 4.7,
     reviewCount: 146,
     tags: ["ubtan", "turmeric", "sandalwood", "exfoliation"],
+    skinTypes: ["Normal", "Dry", "Combination"],
+    keyIngredients: ["Turmeric", "Sandalwood"],
+    certificationIds: ["c-gmp", "c-ayush", "c-halal"],
+    packaging: ["Jar", "Private label"],
+    specs: specs("Powder", "24 months", "3304 99"),
     featured: true,
     createdAt: "2024-01-20",
   },
@@ -424,7 +553,7 @@ export const products: Product[] = [
     shortDescription: "Shade-dried Damask rose petals, finely milled.",
     description:
       "Shade-dried Damask rose petals milled into a soft, fragrant powder for face packs, bath blends and natural cosmetics.",
-    images: images("rose-petal-powder", "Rose Petal Powder"),
+    images: images("rose-petal-powder", "Rose Petal Powder", ["100 g Pouch", "1 kg Bag"]),
     variants: variants("hb3", [
       ["100 g Pouch", "100g", 199],
       ["1 kg Bag", "1kg", 1499, 1699],
@@ -437,6 +566,11 @@ export const products: Product[] = [
     rating: 4.6,
     reviewCount: 74,
     tags: ["rose", "powder", "face pack", "toner"],
+    skinTypes: ["Normal", "Dry", "Sensitive"],
+    keyIngredients: ["Rose"],
+    certificationIds: ["c-ayush", "c-iec"],
+    packaging: ["Pouch", "Bulk bag"],
+    specs: specs("Fine powder", "24 months", "1211 90"),
     createdAt: "2025-02-11",
   },
 ];

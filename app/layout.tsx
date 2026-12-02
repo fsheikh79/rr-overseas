@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { AnnouncementBar } from "@/components/layout/AnnouncementBar";
 import { CookieNotice } from "@/components/layout/CookieNotice";
 import { Footer } from "@/components/layout/Footer";
+import { GlobalOverlays } from "@/components/layout/GlobalOverlays";
 import { Header } from "@/components/layout/Header";
 import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
 import { MotionProvider } from "@/components/ui/MotionProvider";
@@ -32,7 +33,11 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${playfair.variable} ${cormorant.variable} ${lora.variable}`}>
+    <html
+      lang="en"
+      data-scroll-behavior="smooth"
+      className={`${playfair.variable} ${cormorant.variable} ${lora.variable}`}
+    >
       <body className="flex min-h-screen flex-col">
         <a
           href="#main"
@@ -51,6 +56,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <WhatsAppButton />
           <CookieNotice />
           <Toaster />
+          <GlobalOverlays />
         </MotionProvider>
       </body>
     </html>
