@@ -35,7 +35,7 @@ export function Header() {
         <div className="flex shrink-0 items-center gap-0.5">
           <SearchDialog />
           <HeaderActions />
-          <Link href="/contact" className="btn-gold ml-1.5 hidden px-4 lg:inline-flex">
+          <Link href="/quote" className="btn-gold ml-1.5 hidden px-4 lg:inline-flex">
             Get a Quote <ArrowRight aria-hidden className="h-4 w-4" />
           </Link>
           <MobileDrawer />

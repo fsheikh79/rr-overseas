@@ -14,6 +14,7 @@
   "dependencies": {
     "@hookform/resolvers": "^7.0.10",
     "embla-carousel-autoplay": "^8.6.0",
+    "embla-carousel-fade": "^8.6.0",
     "embla-carousel-react": "^8.6.0",
     "framer-motion": "^14.14.0",
     "fuse.js": "^7.5.0",
@@ -31,6 +32,7 @@
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "dotted-map": "^3.1.0",
     "eslint": "^9",
     "eslint-config-next": "15.5.29",
     "eslint-config-prettier": "^10.1.9",

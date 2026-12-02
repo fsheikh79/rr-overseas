@@ -37,7 +37,11 @@ def make(rel, w, h, label):
     d = ImageDraw.Draw(img)
     m = max(8, min(w, h) // 40)
     d.rectangle([m, m, w - m, h - m], outline=(201, 162, 39), width=max(2, m // 4))
-    title = load(FONT, max(18, min(w, h) // 14))
+    size = max(18, min(w, h) // 14)
+    title = load(FONT, size)
+    while size > 14 and d.textbbox((0, 0), label, font=title)[2] > w * 0.82:
+        size -= 2
+        title = load(FONT, size)
     small = load(FONT_REG, max(12, min(w, h) // 32))
     lines = [(label, title, (11, 74, 38)), ("PLACEHOLDER", small, (168, 132, 26)),
              (f"{os.path.basename(path)}  ·  {w}×{h}", small, (92, 107, 96))]

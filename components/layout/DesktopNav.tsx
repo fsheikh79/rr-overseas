@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
 import { ChevronDown } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -95,7 +95,7 @@ function NavItem({ item, active, open, setOpen }: NavItemProps) {
       </button>
       <AnimatePresence>
         {open && (
-          <motion.div
+          <m.div
             id={menuId}
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
@@ -118,7 +118,7 @@ function NavItem({ item, active, open, setOpen }: NavItemProps) {
                 </li>
               ))}
             </ul>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
     </li>

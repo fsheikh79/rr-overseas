@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
 import { Search, X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -89,14 +89,14 @@ function SearchPanel({ onClose }: { onClose: () => void }) {
   };
 
   return (
-    <motion.div
+    <m.div
       className="fixed inset-0 z-[70] flex items-start justify-center bg-forest/40 px-4 pt-[10vh] backdrop-blur-sm"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       onMouseDown={(e) => e.target === e.currentTarget && onClose()}
     >
-      <motion.div
+      <m.div
         ref={panelRef}
         role="dialog"
         aria-modal="true"
@@ -111,7 +111,7 @@ function SearchPanel({ onClose }: { onClose: () => void }) {
           Search products
         </h2>
         <div className="flex items-center gap-3 border-b border-gold/30 px-4">
-          <Search aria-hidden className="h-5 w-5 text-gold-dark" />
+          <Search aria-hidden className="h-5 w-5 text-gold-ink" />
           <input
             type="search"
             value={query}
@@ -179,7 +179,7 @@ function SearchPanel({ onClose }: { onClose: () => void }) {
                       {getCategoryBySlug(p.categorySlug)?.name}
                     </span>
                   </span>
-                  <span className="shrink-0 text-sm font-semibold text-gold-dark">
+                  <span className="shrink-0 text-sm font-semibold text-gold-ink">
                     from {format(getStartingPrice(p))}
                   </span>
                 </Link>
@@ -187,7 +187,7 @@ function SearchPanel({ onClose }: { onClose: () => void }) {
             ))}
           </ul>
         </div>
-      </motion.div>
-    </motion.div>
+      </m.div>
+    </m.div>
   );
 }

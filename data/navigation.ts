@@ -25,7 +25,7 @@ export const mainNav: NavLink[] = [
         .sort((a, b) => a.order - b.order)
         .map((c) => ({
           label: c.name,
-          href: `/products?category=${c.slug}`,
+          href: `/products/category/${c.slug}`,
           description: c.shortDescription,
         })),
       { label: "View All Products", href: "/products" },

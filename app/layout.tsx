@@ -4,6 +4,8 @@ import { CookieNotice } from "@/components/layout/CookieNotice";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
+import { MotionProvider } from "@/components/ui/MotionProvider";
+import { Toaster } from "@/components/ui/Toaster";
 import { siteConfig } from "@/config/site";
 import { cormorant, lora, playfair } from "@/lib/fonts";
 import { StoreHydrator } from "@/store/StoreHydrator";
@@ -38,15 +40,18 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         >
           Skip to content
         </a>
-        <StoreHydrator />
-        <AnnouncementBar />
-        <Header />
-        <main id="main" className="flex-1">
-          {children}
-        </main>
-        <Footer />
-        <WhatsAppButton />
-        <CookieNotice />
+        <MotionProvider>
+          <StoreHydrator />
+          <AnnouncementBar />
+          <Header />
+          <main id="main" className="flex-1">
+            {children}
+          </main>
+          <Footer />
+          <WhatsAppButton />
+          <CookieNotice />
+          <Toaster />
+        </MotionProvider>
       </body>
     </html>
   );

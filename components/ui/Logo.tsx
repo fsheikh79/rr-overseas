@@ -60,7 +60,7 @@ export function Logo({ variant = "dark", className }: LogoProps) {
         <span
           className={cn(
             "mt-1 text-[0.5rem] font-semibold tracking-[0.1em] max-[359px]:hidden min-[400px]:text-[0.55rem] sm:text-[0.6rem] sm:tracking-[0.12em] xl:tracking-[0.1em]",
-            variant === "dark" ? "text-gold-dark" : "text-gold-light",
+            variant === "dark" ? "text-gold-ink" : "text-gold-light",
           )}
         >
           {siteConfig.tagline.toUpperCase()}

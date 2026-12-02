@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
 import { Cookie } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
@@ -30,7 +30,7 @@ export function CookieNotice() {
   return (
     <AnimatePresence>
       {visible && (
-        <motion.div
+        <m.div
           role="region"
           aria-label="Cookie notice"
           initial={{ opacity: 0, y: 24 }}
@@ -40,7 +40,7 @@ export function CookieNotice() {
           className="fixed right-20 bottom-4 left-4 z-40 max-w-md rounded-card border border-gold/40 bg-white p-4 shadow-soft-lg sm:right-auto sm:bottom-6 sm:left-6"
         >
           <div className="flex gap-3">
-            <Cookie aria-hidden className="h-6 w-6 shrink-0 text-gold-dark" />
+            <Cookie aria-hidden className="h-6 w-6 shrink-0 text-gold-ink" />
             <div>
               <p className="text-sm text-ink">
                 We use essential cookies and local storage to remember your cart, wishlist and
@@ -71,7 +71,7 @@ export function CookieNotice() {
               </div>
             </div>
           </div>
-        </motion.div>
+        </m.div>
       )}
     </AnimatePresence>
   );

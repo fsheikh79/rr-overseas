@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, m, useReducedMotion } from "framer-motion";
 import { Globe, Mail, MapPin, Pause, Phone, Play } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
@@ -63,7 +63,7 @@ export function AnnouncementBar() {
         >
           {current && (
             <AnimatePresence mode="wait" initial={false}>
-              <motion.p
+              <m.p
                 key={current.id}
                 initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -72,20 +72,23 @@ export function AnnouncementBar() {
                 className="truncate text-center"
               >
                 {current.href ? (
-                  <Link href={current.href} className="underline-offset-2 hover:underline">
+                  <Link
+                    href={current.href}
+                    className="inline-block py-1 underline-offset-2 hover:underline"
+                  >
                     {current.message}
                   </Link>
                 ) : (
                   current.message
                 )}
-              </motion.p>
+              </m.p>
             </AnimatePresence>
           )}
           {canRotate && (
             <button
               type="button"
               onClick={() => setPaused((p) => !p)}
-              className="ml-2 rounded-full p-1 text-white/70 hover:text-white"
+              className="ml-2 flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-white/70 hover:text-white"
               aria-label={paused ? "Resume announcements" : "Pause announcements"}
             >
               {paused ? <Play className="h-3 w-3" /> : <Pause className="h-3 w-3" />}

@@ -69,7 +69,7 @@ export function Footer() {
           <ul className="space-y-2.5">
             {getCategories().map((c) => (
               <li key={c.slug}>
-                <Link href={`/products?category=${c.slug}`} className={linkClass}>
+                <Link href={`/products/category/${c.slug}`} className={linkClass}>
                   {c.name}
                 </Link>
               </li>

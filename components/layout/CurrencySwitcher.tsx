@@ -40,7 +40,7 @@ export function CurrencySwitcher({ variant = "light", className }: CurrencySwitc
         aria-hidden
         className={cn(
           "pointer-events-none absolute right-2 h-3.5 w-3.5",
-          variant === "dark" ? "text-gold-light" : "text-gold-dark",
+          variant === "dark" ? "text-gold-light" : "text-gold-ink",
         )}
       />
     </label>

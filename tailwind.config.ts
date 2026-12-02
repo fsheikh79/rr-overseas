@@ -11,7 +11,13 @@ const config: Config = {
         leaf: "#3FA535",
         fresh: "#CDE6A5",
         pale: "#F3F8E2",
-        gold: { DEFAULT: "#C9A227", light: "#E2C35A", dark: "#A8841A" },
+        gold: {
+          DEFAULT: "#C9A227",
+          light: "#E2C35A",
+          dark: "#A8841A",
+          // Accessible gold for small text on light backgrounds (AA 4.5:1+).
+          ink: "#856710",
+        },
         cream: "#FBF8F0",
         trust: "#F6F1E3",
         ink: "#1F2A22",

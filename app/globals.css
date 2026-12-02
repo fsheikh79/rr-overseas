@@ -12,6 +12,7 @@
   --color-gold: #c9a227;
   --color-gold-light: #e2c35a;
   --color-gold-dark: #a8841a;
+  --color-gold-ink: #856710;
   /* Neutrals */
   --color-cream: #fbf8f0;
   --color-trust: #f6f1e3;
@@ -76,5 +77,40 @@
 
   .btn-green {
     @apply inline-flex items-center justify-center gap-2 rounded-full bg-forest px-6 py-2.5 text-sm font-semibold text-white shadow-soft transition-transform duration-200 hover:-translate-y-0.5;
+  }
+}
+
+@keyframes hero-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes ken-burns {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.08);
+  }
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
   }
 }

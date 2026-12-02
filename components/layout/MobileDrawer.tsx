@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, m, useReducedMotion } from "framer-motion";
 import {
   ArrowRight,
   ChevronDown,
@@ -61,7 +61,7 @@ function DrawerPanel({ onClose, pathname }: { onClose: () => void; pathname: str
 
   return (
     <div className="fixed inset-0 z-[60] xl:hidden">
-      <motion.div
+      <m.div
         className="absolute inset-0 bg-forest/40 backdrop-blur-sm"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
@@ -69,7 +69,7 @@ function DrawerPanel({ onClose, pathname }: { onClose: () => void; pathname: str
         onClick={onClose}
         aria-hidden
       />
-      <motion.div
+      <m.div
         id="mobile-drawer"
         ref={panelRef}
         role="dialog"
@@ -158,13 +158,13 @@ function DrawerPanel({ onClose, pathname }: { onClose: () => void; pathname: str
               href="/wishlist"
               className="flex items-center gap-2 rounded-card bg-white px-3 py-3 text-sm text-forest shadow-soft"
             >
-              <Heart aria-hidden className="h-4 w-4 text-gold-dark" /> Wishlist ({counts.wishlist})
+              <Heart aria-hidden className="h-4 w-4 text-gold-ink" /> Wishlist ({counts.wishlist})
             </Link>
             <Link
               href="/compare"
               className="flex items-center gap-2 rounded-card bg-white px-3 py-3 text-sm text-forest shadow-soft"
             >
-              <GitCompareArrows aria-hidden className="h-4 w-4 text-gold-dark" /> Compare (
+              <GitCompareArrows aria-hidden className="h-4 w-4 text-gold-ink" /> Compare (
               {counts.compare})
             </Link>
           </div>
@@ -175,7 +175,7 @@ function DrawerPanel({ onClose, pathname }: { onClose: () => void; pathname: str
         </nav>
 
         <div className="space-y-3 border-t border-gold/30 px-4 py-4">
-          <Link href="/contact" className="btn-gold w-full">
+          <Link href="/quote" className="btn-gold w-full">
             Get a Quote <ArrowRight aria-hidden className="h-4 w-4" />
           </Link>
           <div className="flex flex-col gap-1.5 text-sm text-muted">
@@ -183,14 +183,14 @@ function DrawerPanel({ onClose, pathname }: { onClose: () => void; pathname: str
               href={`mailto:${siteConfig.email}`}
               className="flex items-center gap-2 hover:text-forest"
             >
-              <Mail aria-hidden className="h-4 w-4 text-gold-dark" /> {siteConfig.email}
+              <Mail aria-hidden className="h-4 w-4 text-gold-ink" /> {siteConfig.email}
             </a>
             <a href={siteConfig.phoneHref} className="flex items-center gap-2 hover:text-forest">
-              <Phone aria-hidden className="h-4 w-4 text-gold-dark" /> {siteConfig.phone}
+              <Phone aria-hidden className="h-4 w-4 text-gold-ink" /> {siteConfig.phone}
             </a>
           </div>
         </div>
-      </motion.div>
+      </m.div>
     </div>
   );
 }

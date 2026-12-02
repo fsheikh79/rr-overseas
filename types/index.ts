@@ -72,17 +72,47 @@ export interface Product {
   createdAt: string;
 }
 
+export type BannerPlacement = "hero" | "announcement" | "category-strip" | "mid-promo" | "popup";
+
+export interface Cta {
+  label: string;
+  href: string;
+}
+
+/**
+ * One banner model for every placement. Fields not relevant to a placement
+ * are simply omitted. Scheduling: a banner is live when `isActive` is true and
+ * the current time is within [startsAt, endsAt) (both optional, ISO 8601).
+ */
 export interface Banner {
   id: string;
+  placement: BannerPlacement;
+  isActive: boolean;
+  startsAt?: string;
+  endsAt?: string;
+  order: number;
   eyebrow?: string;
   title: string;
   highlight?: string;
-  subtitle: string;
-  image: { desktop: ImageAsset; mobile: ImageAsset };
-  primaryCta: { label: string; href: string };
-  secondaryCta?: { label: string; href: string };
-  active: boolean;
-  order: number;
+  subtitle?: string;
+  /** Small italic line, e.g. "Natural Care • Radiant Beauty • Global Trust". */
+  tagline?: string;
+  image?: { desktop: ImageAsset; mobile: ImageAsset };
+  /** Built-in illustrated scene used when no photo composite is supplied. */
+  scene?: "podium";
+  primaryCta?: Cta;
+  secondaryCta?: Cta;
+  /** Hero only: text alignment and dark overlay opacity (0–1) over the image. */
+  align?: "left" | "center" | "right";
+  overlayOpacity?: number;
+  kenBurns?: boolean;
+  /** Visual theme for text over the slide. */
+  theme?: "light" | "dark";
+  /** Flash deal: shows a countdown to `endsAt`. */
+  countdown?: boolean;
+  /** Popup: how it is triggered. */
+  trigger?: { type: "timed"; delayMs: number } | { type: "exit-intent" };
+  code?: string;
 }
 
 export interface Announcement {
@@ -109,6 +139,8 @@ export interface Country {
   name: string;
   region: "Middle East" | "Europe" | "North America" | "Asia Pacific" | "Africa";
   flag: string;
+  lat: number;
+  lng: number;
   since: number;
 }
 
@@ -149,8 +181,11 @@ export interface NavLink {
 }
 
 export interface Stat {
-  value: string;
+  /** Numeric target for the animated counter. */
+  value: number;
+  suffix?: string;
   label: string;
+  icon: string;
 }
 
 export interface Feature {
@@ -159,11 +194,35 @@ export interface Feature {
   description: string;
 }
 
+export type HomeSection =
+  | { type: "hero" }
+  | { type: "trust-strip" }
+  | { type: "categories"; title: string; subtitle: string }
+  | { type: "category-strip" }
+  | {
+      type: "product-carousel";
+      id: string;
+      title: string;
+      subtitle: string;
+      source: "best-sellers" | "new-arrivals";
+      cta?: Cta;
+    }
+  | { type: "why-choose-us" }
+  | { type: "mid-promo" }
+  | { type: "stats"; title: string; subtitle: string }
+  | { type: "world-map"; title: string; subtitle: string }
+  | { type: "testimonials"; title: string; subtitle: string }
+  | { type: "country-marquee"; title: string }
+  | { type: "recently-viewed"; title: string };
+
 export interface HomepageContent {
+  /** Hero slider behaviour. */
+  hero: { transition: "fade" | "slide"; autoplayMs: number };
   trustStrip: Feature[];
+  whyChooseUs: { title: string; subtitle: string; points: Feature[]; cta: Cta };
   stats: Stat[];
-  whyChooseUs: { title: string; subtitle: string; features: Feature[] };
-  exportCta: { title: string; subtitle: string; cta: { label: string; href: string } };
+  /** Rendered top to bottom; reorder or remove entries to change the page. */
+  sections: HomeSection[];
 }
 
 export interface SocialLink {
