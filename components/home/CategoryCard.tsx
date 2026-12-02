@@ -5,6 +5,7 @@ import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { useUserEngaged } from "@/hooks/use-user-engaged";
 import { BLUR_DATA_URL } from "@/lib/images";
 import { cn } from "@/lib/utils";
 import type { ImageAsset } from "@/types";
@@ -23,13 +24,15 @@ const ROTATE_MS = 3500;
 
 export function CategoryCard({ href, name, description, images, offsetMs = 0 }: CategoryCardProps) {
   const reduceMotion = useReducedMotion();
+  // Rotate only after the visitor interacts, so the page settles quickly on load.
+  const engaged = useUserEngaged();
   const [index, setIndex] = useState(0);
   const [hovered, setHovered] = useState(false);
   // Mount the current image and the next one so cross-fades never show a gap.
   const [mounted, setMounted] = useState<number[]>([0, 1]);
 
   useEffect(() => {
-    if (reduceMotion || hovered || images.length < 2) return;
+    if (!engaged || reduceMotion || hovered || images.length < 2) return;
     let interval: number | undefined;
     const start = window.setTimeout(() => {
       const tick = () =>
@@ -46,7 +49,7 @@ export function CategoryCard({ href, name, description, images, offsetMs = 0 }: 
       window.clearTimeout(start);
       window.clearInterval(interval);
     };
-  }, [reduceMotion, hovered, images.length, offsetMs]);
+  }, [engaged, reduceMotion, hovered, images.length, offsetMs]);
 
   return (
     <Link

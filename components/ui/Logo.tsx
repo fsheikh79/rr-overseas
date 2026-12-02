@@ -44,7 +44,6 @@ export function Logo({ variant = "dark", className }: LogoProps) {
   return (
     <Link
       href="/"
-      aria-label={`${siteConfig.name} home`}
       className={cn("flex shrink-0 items-center gap-2 whitespace-nowrap sm:gap-2.5", className)}
     >
       <LogoMark />

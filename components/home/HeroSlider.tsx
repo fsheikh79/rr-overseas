@@ -5,21 +5,20 @@ import Fade from "embla-carousel-fade";
 import useEmblaCarousel from "embla-carousel-react";
 import { useReducedMotion } from "framer-motion";
 import { ArrowRight, ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
-import { getImageProps } from "next/image";
+import Image, { getImageProps } from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { BotanicalLeaves } from "@/components/ui/BotanicalLeaves";
 import { BLUR_DATA_URL } from "@/lib/images";
+import { useUserEngaged } from "@/hooks/use-user-engaged";
 import { cn } from "@/lib/utils";
 import type { Banner, HomepageContent } from "@/types";
-import { HeroPodiumScene } from "./HeroPodiumScene";
 
 interface HeroSliderProps {
   slides: Banner[];
   settings: HomepageContent["hero"];
 }
 
-const START_FALLBACK_MS = 15000;
 const SLIDE_HEIGHT = "h-[680px] sm:h-[720px] lg:h-[600px] xl:h-[640px]";
 
 export function HeroSlider({ slides, settings }: HeroSliderProps) {
@@ -37,10 +36,9 @@ export function HeroSlider({ slides, settings }: HeroSliderProps) {
   const [timerRunning, setTimerRunning] = useState(false);
   const [progressKey, setProgressKey] = useState(0);
   const [userPaused, setUserPaused] = useState(false);
-  // Autoplay begins on the visitor's first interaction (or after a fallback
-  // delay) so later slides never compete with slide 1 for first paint / LCP.
-  // "scroll" is deliberately excluded: it also fires for programmatic scrolls.
-  const [started, setStarted] = useState(false);
+  // Autoplay begins on the visitor's first interaction, so later slides never
+  // become the page's Largest Contentful Paint.
+  const started = useUserEngaged();
   // Slides whose <img> is mounted. Only slides that have been shown are mounted;
   // the next slide is fetched in the background instead (see preloadSlide),
   // because a mounted-but-hidden image can still be reported as the page's LCP.
@@ -48,28 +46,6 @@ export function HeroSlider({ slides, settings }: HeroSliderProps) {
 
   const autoplay = useCallback(() => embla?.plugins().autoplay, [embla]);
   const canAutoplay = started && !reduceMotion && !userPaused && slides.length > 1;
-
-  useEffect(() => {
-    if (started) return;
-    const events = ["pointerdown", "keydown", "wheel", "touchstart"] as const;
-    const start = () => setStarted(true);
-    // Mouse movement counts only after real travel: emulators and some browsers
-    // fire a synthetic pointermove on load.
-    let travelled = 0;
-    const onMove = (e: PointerEvent) => {
-      if (e.pointerType !== "mouse") return;
-      travelled += Math.abs(e.movementX) + Math.abs(e.movementY);
-      if (travelled > 24) start();
-    };
-    const fallback = window.setTimeout(start, START_FALLBACK_MS);
-    events.forEach((e) => window.addEventListener(e, start, { once: true, passive: true }));
-    window.addEventListener("pointermove", onMove, { passive: true });
-    return () => {
-      window.clearTimeout(fallback);
-      events.forEach((e) => window.removeEventListener(e, start));
-      window.removeEventListener("pointermove", onMove);
-    };
-  }, [started]);
 
   // Once started, fetch the next slide's image in the background.
   useEffect(() => {
@@ -148,8 +124,8 @@ export function HeroSlider({ slides, settings }: HeroSliderProps) {
               inert={i !== selected}
               className={cn("relative min-w-0 flex-[0_0_100%]", SLIDE_HEIGHT)}
             >
-              {slide.scene === "podium" && !slide.image ? (
-                <PodiumSlide slide={slide} isFirst={i === 0} />
+              {slide.layout === "split" ? (
+                <SplitSlide slide={slide} isFirst={i === 0} />
               ) : (
                 <ImageSlide
                   slide={slide}
@@ -259,7 +235,8 @@ function Divider() {
   );
 }
 
-function PodiumSlide({ slide, isFirst }: { slide: Banner; isFirst: boolean }) {
+/** Text left, product illustration right, on the botanical gradient (slide 1). */
+function SplitSlide({ slide, isFirst }: { slide: Banner; isFirst: boolean }) {
   const Heading = isFirst ? "h1" : "h2";
   return (
     <div className="relative h-full overflow-hidden bg-hero">
@@ -293,7 +270,25 @@ function PodiumSlide({ slide, isFirst }: { slide: Banner; isFirst: boolean }) {
             </Link>
           )}
         </div>
-        <HeroPodiumScene className="mx-auto h-auto w-full max-w-[420px] sm:max-w-[520px] lg:max-w-none" />
+        {slide.illustration && (
+          <figure className="@container relative mx-auto w-full max-w-[420px] sm:max-w-[520px] lg:max-w-none">
+            <Image
+              src={slide.illustration.src}
+              alt={slide.illustration.alt}
+              width={slide.illustration.width}
+              height={slide.illustration.height}
+              priority={isFirst}
+              unoptimized={slide.illustration.src.endsWith(".svg")}
+              sizes="(min-width: 1024px) 55vw, 520px"
+              className="h-auto w-full"
+            />
+            {slide.illustration.caption && (
+              <figcaption className="absolute top-[1.5%] right-[2%] font-tagline text-[4.2cqw] text-gold-ink italic">
+                {slide.illustration.caption}
+              </figcaption>
+            )}
+          </figure>
+        )}
       </div>
     </div>
   );

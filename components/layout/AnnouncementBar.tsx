@@ -69,12 +69,12 @@ export function AnnouncementBar() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -12 }}
                 transition={{ duration: 0.35 }}
-                className="truncate text-center"
+                className="min-w-0 truncate text-center"
               >
                 {current.href ? (
                   <Link
                     href={current.href}
-                    className="inline-block py-1 underline-offset-2 hover:underline"
+                    className="block truncate py-1 underline-offset-2 hover:underline"
                   >
                     {current.message}
                   </Link>

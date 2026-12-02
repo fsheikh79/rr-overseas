@@ -20,7 +20,16 @@ export const banners: Banner[] = [
     title: "RR OVERSEAS",
     subtitle: "Premium Indian Beauty Care Products for Global Markets",
     tagline: "Natural Care • Radiant Beauty • Global Trust",
-    scene: "podium",
+    layout: "split",
+    // Illustrated placeholder. Replace with a transparent PNG/WebP photo
+    // composite of the podium scene (same 720x560 proportions).
+    illustration: {
+      src: "/images/hero/podium-scene.svg",
+      alt: "WRAQAH aloe vera gel jar, bentonite clay pouch, pump bottle and skin cream jar on a marble podium with aloe slices and a frangipani flower, in front of a world map with a plane flying from India",
+      width: 720,
+      height: 560,
+      caption: "From India to the World",
+    },
     primaryCta: { label: "Explore Our Products", href: "/products" },
     align: "left",
     theme: "light",

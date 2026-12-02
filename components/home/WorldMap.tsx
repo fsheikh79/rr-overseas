@@ -1,6 +1,7 @@
 "use client";
 
-import { m, useReducedMotion } from "framer-motion";
+import { m, useInView, useReducedMotion } from "framer-motion";
+import { useRef } from "react";
 import { Container } from "@/components/ui/Container";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import type { Country } from "@/types";
@@ -22,6 +23,10 @@ function arc([x1, y1]: [number, number], [x2, y2]: [number, number]) {
 
 export function WorldMap({ title, subtitle, map, countries }: WorldMapProps) {
   const reduceMotion = useReducedMotion();
+  // SVG motion runs on the main thread, so only animate while the map is visible.
+  const ref = useRef<HTMLDivElement>(null);
+  const inView = useInView(ref, { margin: "100px" });
+  const animate = inView && !reduceMotion;
   const origin = map.pins[map.origin];
   // One route per distinct pin position (some countries share a grid point).
   const seen = new Set<string>();
@@ -42,7 +47,7 @@ export function WorldMap({ title, subtitle, map, countries }: WorldMapProps) {
       <Container>
         <SectionHeader id="map-title" title={title} subtitle={subtitle} />
         <figure className="mt-10">
-          <div className="relative mx-auto max-w-5xl">
+          <div ref={ref} className="relative mx-auto max-w-5xl">
             <svg
               viewBox={`0 0 ${map.width} ${map.height}`}
               className="h-auto w-full"
@@ -71,7 +76,7 @@ export function WorldMap({ title, subtitle, map, countries }: WorldMapProps) {
                       viewport={{ once: true }}
                       transition={{ duration: 0.6, delay: 0.2 + i * 0.12 }}
                     />
-                    {!reduceMotion && (
+                    {animate && (
                       <circle r="0.55" fill="#0B4A26">
                         <animateMotion
                           dur={`${3.2 + (i % 4) * 0.5}s`}
@@ -88,7 +93,7 @@ export function WorldMap({ title, subtitle, map, countries }: WorldMapProps) {
                 const [x, y] = map.pins[c.code];
                 return (
                   <g key={`pin-${c.code}`} transform={`translate(${x} ${y})`}>
-                    {!reduceMotion && (
+                    {animate && (
                       <circle
                         r="0.9"
                         fill="#3FA535"

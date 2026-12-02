@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { CategoryShowcase } from "@/components/home/CategoryShowcase";
 import { CategoryStrip } from "@/components/home/CategoryStrip";
 import { CountryMarquee } from "@/components/home/CountryMarquee";
@@ -100,7 +101,11 @@ export default function HomePage() {
   const popup = getActiveBanner("popup");
   return (
     <>
-      {getHomepageContent().sections.map(renderSection)}
+      {/* One Suspense boundary per section lets React hydrate them in separate,
+          interruptible chunks instead of one long main-thread task. */}
+      {getHomepageContent().sections.map((section, i) => (
+        <Suspense key={i}>{renderSection(section, i)}</Suspense>
+      ))}
       {popup && <PromoPopup banner={popup} />}
     </>
   );

@@ -98,8 +98,12 @@ export interface Banner {
   /** Small italic line, e.g. "Natural Care • Radiant Beauty • Global Trust". */
   tagline?: string;
   image?: { desktop: ImageAsset; mobile: ImageAsset };
-  /** Built-in illustrated scene used when no photo composite is supplied. */
-  scene?: "podium";
+  /**
+   * Hero "split" layout: text on the left, a product illustration/cut-out on the
+   * right (instead of a full-bleed background image).
+   */
+  layout?: "split" | "full";
+  illustration?: ImageAsset & { caption?: string };
   primaryCta?: Cta;
   secondaryCta?: Cta;
   /** Hero only: text alignment and dark overlay opacity (0–1) over the image. */
