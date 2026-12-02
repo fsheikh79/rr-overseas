@@ -129,3 +129,15 @@
     opacity: 0;
   }
 }
+
+/* Accordion answers fade in (opacity/transform only). */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.2s ease-out;
+}

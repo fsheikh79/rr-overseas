@@ -19,3 +19,13 @@ export function formatPrice(amountINR: number, currency: Currency) {
 export function whatsappLink(number: string, message: string) {
   return `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
 }
+
+/** "2025-09-12" -> "12 Sep 2025" (fixed locale and UTC so server and client agree). */
+export function formatDate(iso: string) {
+  return new Date(iso).toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+}

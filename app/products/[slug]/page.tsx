@@ -6,6 +6,7 @@ import { ProductCarousel } from "@/components/home/ProductCarousel";
 import { RecentlyViewed } from "@/components/home/RecentlyViewed";
 import { ProductOverview } from "@/components/product/ProductOverview";
 import { TierTable } from "@/components/product/TierTable";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Container } from "@/components/ui/Container";
 import { siteConfig } from "@/config/site";
@@ -80,13 +81,7 @@ export default async function ProductPage({ params }: Props) {
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        // JSON-LD must be inlined; content is our own static data.
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(productJsonLd(product)).replace(/</g, "\\u003c"),
-        }}
-      />
+      <JsonLd data={productJsonLd(product)} />
       <section className="bg-hero pt-6 pb-12 sm:pb-16">
         <Container>
           <Breadcrumbs

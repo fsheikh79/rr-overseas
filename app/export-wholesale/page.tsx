@@ -152,7 +152,7 @@ export default function ExportWholesalePage() {
       <div id="countries" className="scroll-mt-28">
         <WorldMap
           title="Countries We Serve"
-          subtitle={`${countries.length} countries across ${regions.length} regions`}
+          subtitle={`Regular shipments to partners across ${regions.length} regions`}
           map={getWorldMap()}
           countries={countries}
         />
