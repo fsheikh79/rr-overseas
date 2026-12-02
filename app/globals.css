@@ -1,0 +1,80 @@
+@import "tailwindcss";
+@config "../tailwind.config.ts";
+
+:root {
+  /* Greens */
+  --color-forest: #0b4a26;
+  --color-deep: #0f5b31;
+  --color-leaf: #3fa535;
+  --color-fresh: #cde6a5;
+  --color-pale: #f3f8e2;
+  /* Gold */
+  --color-gold: #c9a227;
+  --color-gold-light: #e2c35a;
+  --color-gold-dark: #a8841a;
+  /* Neutrals */
+  --color-cream: #fbf8f0;
+  --color-trust: #f6f1e3;
+  --color-white: #ffffff;
+  --color-ink: #1f2a22;
+  --color-muted: #5c6b60;
+  /* Gradients */
+  --gradient-hero: linear-gradient(135deg, #cde6a5 0%, #e8f2c8 50%, #f3f8e2 100%);
+  --gradient-gold: linear-gradient(180deg, #e2c35a 0%, #c9a227 100%);
+  --gradient-green: linear-gradient(90deg, #0b4a26 0%, #0f5b31 100%);
+  /* Effects */
+  --shadow-soft: 0 4px 20px rgba(11, 74, 38, 0.12);
+  --radius-card: 12px;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-lora), Georgia, serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-playfair), Georgia, serif;
+    color: var(--color-forest);
+    font-weight: 700;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .btn-gold {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-gold-btn px-6 py-2.5 text-sm font-semibold text-white shadow-soft transition-transform duration-200 hover:-translate-y-0.5;
+    text-shadow: 0 1px 1px rgba(168, 132, 26, 0.6);
+  }
+
+  .btn-green {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-forest px-6 py-2.5 text-sm font-semibold text-white shadow-soft transition-transform duration-200 hover:-translate-y-0.5;
+  }
+}
