@@ -196,6 +196,7 @@ export interface BlogPost {
   slug: string;
   title: string;
   excerpt: string;
+  /** Paragraphs; lines starting with "## " render as subheadings. */
   content: string[];
   author: string;
   publishedAt: string;
@@ -293,3 +294,66 @@ export interface ShippingSettings {
 /** One item in a product gallery. */
 export type ProductMedia =
   ({ type: "image" } & ImageAsset) | ({ type: "video"; alt: string } & ProductVideo);
+
+/** A titled block of prose used across content pages. */
+export interface ContentSection {
+  id: string;
+  title: string;
+  body: string[];
+  bullets?: string[];
+}
+
+export interface TeamMember {
+  name: string;
+  role: string;
+  bio: string;
+}
+
+export interface TimelineStep {
+  title: string;
+  description: string;
+  icon: string;
+}
+
+export interface AboutContent {
+  intro: { eyebrow: string; title: string; body: string[]; image: ImageAsset };
+  mission: Feature[];
+  milestones: { year: number; title: string; description: string }[];
+  team: TeamMember[];
+  manufacturing: { title: string; body: string[]; image: ImageAsset; steps: TimelineStep[] };
+}
+
+export interface ExportContent {
+  intro: string[];
+  bulk: { title: string; body: string[]; points: Feature[] };
+  privateLabel: { title: string; body: string[]; services: Feature[]; image: ImageAsset };
+  process: TimelineStep[];
+  shipping: Feature[];
+  documents: string[];
+}
+
+export interface QualityDocument {
+  title: string;
+  description: string;
+  /** Path under /public, e.g. "/docs/sample-coa.pdf". */
+  href: string;
+  sizeLabel: string;
+}
+
+export interface QualityContent {
+  intro: string[];
+  pillars: Feature[];
+  labTests: { parameter: string; method: string; limit: string }[];
+  regulatory: ContentSection[];
+  documents: QualityDocument[];
+  image: ImageAsset;
+}
+
+export interface PolicyPage {
+  slug: "privacy" | "terms" | "shipping-policy";
+  title: string;
+  tagline: string;
+  updatedAt: string;
+  intro: string;
+  sections: ContentSection[];
+}

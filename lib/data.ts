@@ -3,16 +3,20 @@
  * never by importing /data/* directly, so a CMS or database can replace the
  * static files later without touching UI code.
  */
+import { about } from "@/data/about";
 import { banners } from "@/data/banners";
 import { blogPosts } from "@/data/blog";
 import { categories } from "@/data/categories";
 import { certifications } from "@/data/certifications";
 import { countries } from "@/data/countries";
 import { currencies, defaultCurrency } from "@/data/currency";
+import { exportContent } from "@/data/export";
 import { faqs } from "@/data/faqs";
 import { homepage } from "@/data/homepage";
 import { footerQuickLinks, legalLinks, mainNav } from "@/data/navigation";
+import { policies } from "@/data/policies";
 import { products } from "@/data/products";
+import { quality } from "@/data/quality";
 import { incoterms, shippingSettings, shippingZones } from "@/data/shipping";
 import { testimonials } from "@/data/testimonials";
 import { worldMap } from "@/data/world-map";
@@ -23,6 +27,7 @@ import type {
   Country,
   CurrencyCode,
   FAQ,
+  PolicyPage,
   IncotermCode,
   Product,
   ProductMedia,
@@ -154,3 +159,13 @@ export const getCurrency = (code: CurrencyCode) =>
 export const getMainNav = () => mainNav;
 export const getFooterQuickLinks = () => footerQuickLinks;
 export const getLegalLinks = () => legalLinks;
+
+// Content pages
+export const getAboutContent = () => about;
+export const getExportContent = () => exportContent;
+export const getQualityContent = () => quality;
+export const getPolicy = (slug: PolicyPage["slug"]) => {
+  const policy = policies.find((p) => p.slug === slug);
+  if (!policy) throw new Error(`Unknown policy: ${slug}`);
+  return policy;
+};

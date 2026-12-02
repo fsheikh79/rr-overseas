@@ -76,4 +76,13 @@ for name in re.findall(r'heroImages\("([^"]+)"', scan("banners.ts")):
 for slug in re.findall(r'cover\("([^"]+)"', scan("blog.ts")):
     make(f"/images/blog/{slug}.jpg", 1200, 750, slug.replace("-", " ").title()[:34])
 
+
+# Content-page photos: photo("/images/...", w, h, "alt") or { src: "/images/...", alt, width, height }.
+for file in ("about.ts", "export.ts", "quality.ts"):
+    text = scan(file)
+    for src, w, h, alt in re.findall(r'photo\(\s*"([^"]+)",\s*(\d+),\s*(\d+),\s*"([^"]+)"', text):
+        make(src, int(w), int(h), alt[:40])
+    for src, alt, w, h in re.findall(r'src: "(/images/[^"]+)",\s*alt: "([^"]+)",\s*width: (\d+),\s*height: (\d+)', text):
+        make(src, int(w), int(h), alt[:40])
+
 print("done")
