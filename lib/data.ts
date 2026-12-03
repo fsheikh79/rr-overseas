@@ -13,6 +13,7 @@ import { currencies, defaultCurrency } from "@/data/currency";
 import { exportContent } from "@/data/export";
 import { faqs } from "@/data/faqs";
 import { homepage } from "@/data/homepage";
+import { imageCredits } from "@/data/image-credits";
 import { footerQuickLinks, legalLinks, mainNav } from "@/data/navigation";
 import { policies } from "@/data/policies";
 import { products } from "@/data/products";
@@ -28,6 +29,7 @@ import type {
   CurrencyCode,
   FAQ,
   PolicyPage,
+  ImageCredit,
   IncotermCode,
   Product,
   ProductMedia,
@@ -169,3 +171,8 @@ export const getPolicy = (slug: PolicyPage["slug"]) => {
   if (!policy) throw new Error(`Unknown policy: ${slug}`);
   return policy;
 };
+
+/** Attribution for every third-party photo, grouped by folder order. */
+export function getImageCredits(): ImageCredit[] {
+  return imageCredits;
+}

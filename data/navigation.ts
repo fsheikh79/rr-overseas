@@ -70,4 +70,5 @@ export const legalLinks: NavLink[] = [
   { label: "Privacy Policy", href: "/privacy" },
   { label: "Terms of Use", href: "/terms" },
   { label: "Shipping Policy", href: "/shipping-policy" },
+  { label: "Image Credits", href: "/image-credits" },
 ];
