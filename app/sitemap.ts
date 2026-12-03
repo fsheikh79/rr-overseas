@@ -17,6 +17,7 @@ const STATIC_ROUTES: { path: string; priority: number }[] = [
   { path: "/shipping-policy", priority: 0.3 },
   { path: "/privacy", priority: 0.2 },
   { path: "/terms", priority: 0.2 },
+  { path: "/image-credits", priority: 0.1 },
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

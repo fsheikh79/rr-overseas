@@ -3,11 +3,13 @@ import Image from "next/image";
 import { Container } from "@/components/ui/Container";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { getImageCredits } from "@/lib/data";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Image Credits",
   description: "Sources and licences for the photography used on this site.",
-};
+  path: "/image-credits",
+});
 
 export default function ImageCreditsPage() {
   const credits = getImageCredits();
