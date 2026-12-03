@@ -8,7 +8,7 @@ export const siteConfig = {
   brand: "WRAQAH",
   description:
     "RR Overseas is a Bhavnagar-based exporter of premium herbal beauty-care products: aloe vera gel, bentonite clay, skin care, hair care and herbal beauty care under the WRAQAH brand.",
-  url: "https://rroverseas.in",
+  url: "https://rr-overseas.vercel.app",
   email: "info@rroverseas.in",
   phone: "+91 98765 43210",
   phoneHref: "tel:+919876543210",
